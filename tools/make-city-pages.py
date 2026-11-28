@@ -38,6 +38,7 @@ SLUGS = {
     "maldives": "maldives", "capetown": "cape-town",
     "durban": "durban", "addisababa": "addis-ababa",
     "washingtondc": "washington-dc",
+    "baltimore": "baltimore", "arlington": "arlington",
 }
 COUNTRY_NAME = {
     "US": "United States", "GB": "United Kingdom", "DE": "Germany",

@@ -8264,6 +8264,472 @@
    "flag": "🇿🇦",
    "id": "durban",
    "name": "Durban"
+  },
+  {
+   "clubs": [
+    {
+     "age": "21+",
+     "area": "Power Plant Live! / Inner Harbor",
+     "description": "The dedicated nightclub inside Power Plant Live!, the Cordish entertainment complex on Market Place by the Inner Harbor: a lounge-club with a built-in DJ booth, LED production, VIP bottle service and a covered patio overlooking the plaza.",
+     "djs": [
+      "International and touring guest DJs on weekend bills",
+      "Resident open-format sets bridging pop and house dance remixes",
+      "Promoter takeovers — Steez Promo bass nights and the PRISM series"
+     ],
+     "dressCode": "Smart casual / club chic (per the venue)",
+     "entry": "Cover at the door varies by night; free entry with RSVP before midnight on select nights; VIP tables by reservation",
+     "genres": [
+      "edm",
+      "house",
+      "top 40",
+      "bass music"
+     ],
+     "hours": "Thu–Sat 9 PM–2 AM",
+     "name": "Mosaic Ultra Lounge",
+     "priceTier": 2,
+     "prices": "Cover varies by event; ticketed specials around $15, some nights free with RSVP before midnight"
+    },
+    {
+     "age": "21+ (some early concerts all ages until 9 PM)",
+     "area": "Power Plant Live! / Inner Harbor",
+     "description": "Power Plant Live!'s rock nightclub at 10 Market Pl: a two-level room built around a 130-foot island bar, with an outdoor lounge and patio and a split program of live rock showcases and DJ dance nights.",
+     "djs": [
+      "DJ dance nights between live band bills",
+      "Local rock and metal showcases on the club stage",
+      "Themed party nights across the Power Plant Live! calendar"
+     ],
+     "dressCode": "Casual",
+     "entry": "Cover varies by event; many weeknights free or low cover",
+     "genres": [
+      "rock",
+      "dance",
+      "top 40"
+     ],
+     "hours": "Thu–Sat 8 PM–2 AM",
+     "name": "Angels Rock Bar",
+     "priceTier": 1,
+     "prices": "Budget drink specials headline the weeknights ($1–$2 featured drinks on select nights); cover varies by event"
+    },
+    {
+     "age": "21+",
+     "area": "Power Plant Live! / Inner Harbor",
+     "description": "The Baltimore branch of the Professional Bull Riders bar chain at 2 Market Pl in Power Plant Live!: a big dance floor, a stage for live country bands and DJs, line dancing and the chain's signature mechanical bull.",
+     "djs": [
+      "Live country bands on the main stage",
+      "DJs mixing country with Top 40 between sets",
+      "Monthly themed parties (e.g. the Bucks and Does series)"
+     ],
+     "dressCode": "Casual — cowboy boots and hats fit right in",
+     "entry": "Cover at the door on weekend nights",
+     "genres": [
+      "country",
+      "top 40",
+      "dance"
+     ],
+     "hours": "Thu–Sat 8 PM–2 AM",
+     "name": "PBR Baltimore",
+     "priceTier": 1,
+     "prices": "Cover typically around $10–$15; early specials include $3 domestics and $5 rail drinks"
+    },
+    {
+     "age": "18+ (many club nights; some events 21+)",
+     "area": "Inner Harbor (Market Place)",
+     "description": "A live-music room at 124 Market Place that doubles as one of the city's main stops for electronic club nights: drum & bass, dubstep and bass-music tours share the calendar with its rock and metal concerts.",
+     "djs": [
+      "Drumstix — the long-running DMV drum & bass series (Goldie b2b Photek, Roni Size, Dieselboy)",
+      "Bass-music tours booked by promoters such as Steez (INFEKT, TVBOO, Og Nixin)",
+      "Offstage-format and 360 DJ parties"
+     ],
+     "dressCode": "Casual; varies by event",
+     "entry": "Advance tickets online; door sales when available",
+     "genres": [
+      "drum & bass",
+      "dubstep",
+      "bass music",
+      "edm"
+     ],
+     "hours": "Event-based; club nights typically doors 8–9 PM until 2 AM",
+     "name": "Baltimore Soundstage",
+     "priceTier": 2,
+     "prices": "Club-night tickets typically $19–$30 depending on the lineup"
+    },
+    {
+     "age": "21+",
+     "area": "Fells Point (Aliceanna St)",
+     "description": "Fells Point's newest nightclub, opened April 2026 by the team behind The Rockwell and The Sound Garden record store: a '70s psychedelia-meets-glam room at 1603 Aliceanna St with mirrored ceilings, a glass dance floor and color-shifting visuals across two floors.",
+     "djs": [
+      "Contemporary dance-music DJs in the upstairs club room",
+      "Soul Tribe Afro Social parties",
+      "Guest DJ nights Thu–Sat alongside the ground-floor lounge"
+     ],
+     "dressCode": "Dressy / smart — pitched at patrons who dress up to go out",
+     "entry": "Cover varies by event; walk-ins at the door",
+     "genres": [
+      "dance",
+      "house",
+      "afrobeats",
+      "disco"
+     ],
+     "hours": "Thu–Sat from 8 PM–2 AM (lounge); club-room parties on event nights",
+     "name": "Wonderland",
+     "priceTier": 2,
+     "prices": "Cover varies by event"
+    },
+    {
+     "age": "21+ (some events 18+)",
+     "area": "Highlandtown (Ponca St)",
+     "description": "A large standalone nightclub at 1301 Ponca St with indoor and outdoor space, a big dance floor and dozens of booths and tables for bottle service; the calendar is built around promoter-led parties, including the long-running Celebrity Sundays series.",
+     "djs": [
+      "Celebrity Sundays — the venue's flagship Sunday party with guest appearances",
+      "Fly Society monthly after-work series with guest DJs",
+      "Latin Saturdays and themed DJ nights"
+     ],
+     "dressCode": "Varies by event; upscale on Celebrity Sundays",
+     "entry": "Ticketed events and cover at the door; tables and sections by reservation",
+     "genres": [
+      "hip hop",
+      "r&b",
+      "latin",
+      "dance"
+     ],
+     "hours": "Fri–Sat 10 PM–2 AM; promoter events on select Thu and Sun",
+     "name": "Euphoria Nightclub",
+     "priceTier": 2,
+     "prices": "Cover commonly around $20–$25; advance tickets for special events from around $10–$25"
+    },
+    {
+     "age": "25+ (venue policy: must be 25 to enter)",
+     "area": "Waverly (Greenmount Ave)",
+     "description": "A Baltimore nightlife staple at 3126 Greenmount Ave, on the block since 1999: a local club and lounge with two dance floors, three bars and a kitchen, known for strong drinks and a loyal grown-up crowd.",
+     "djs": [
+      "Resident DJs across two dance floors",
+      "Mingle Mondays and weekend dance nights",
+      "Old-school and R&B-heavy sets"
+     ],
+     "dressCode": "Relaxed dress code (per the venue)",
+     "entry": "Cover at the door",
+     "genres": [
+      "r&b",
+      "hip hop",
+      "old school",
+      "dance"
+     ],
+     "hours": "Most evenings until 2 AM; closed Wed–Thu per current listings",
+     "name": "Melba's Place",
+     "priceTier": 1,
+     "prices": "Cover around $10"
+    },
+    {
+     "age": "21+",
+     "area": "Station North (N Charles St)",
+     "description": "Baltimore's legal after-hours club at 1722 N Charles St: a split-level room with multiple dance floors, an outdoor patio and an analog sound system, best known as the home of Ultra Naté's Deep Sugar party.",
+     "djs": [
+      "Deep Sugar Afterhours — Ultra Naté's house party with DJ Sedrick and guests",
+      "Promoter-led club nights listed on RA",
+      "House, Afro house and hyperpop bills"
+     ],
+     "dressCode": "Casual; no large bags or backpacks",
+     "entry": "Advance tickets via RA/Eventbrite or at the door",
+     "genres": [
+      "house",
+      "afro house",
+      "techno",
+      "club"
+     ],
+     "hours": "Event nights, typically Sat 11 PM–4 AM (after-hours sets run past 2 AM)",
+     "name": "Club 1722",
+     "priceTier": 1,
+     "prices": "Advance tickets typically $10–$25"
+    },
+    {
+     "age": "21+",
+     "area": "Barclay / North Baltimore (Kirk Ave)",
+     "description": "A warehouse event space at 2239 Kirk Ave hosting Baltimore's underground club calendar: RA-listed parties centered on Baltimore club music, footwork and techno, run by local promoter crews.",
+     "djs": [
+      "Rod Lee's King of Club Takeover and Club Kings nights (with DJ Technics, Scottie B, Mighty Mark)",
+      "Maxxed Out and Bodywerk parties",
+      "Reflexions and Illuminate series with local selectors"
+     ],
+     "dressCode": "Casual",
+     "entry": "Advance tickets via RA; door sales when available",
+     "genres": [
+      "baltimore club",
+      "techno",
+      "footwork",
+      "house"
+     ],
+     "hours": "Event nights, mostly Fri–Sat, ~9–10 PM until 2–3 AM",
+     "name": "The Compound",
+     "priceTier": 1,
+     "prices": "Tickets typically $15–$25; early birds from around $11"
+    },
+    {
+     "age": "21+ (dance parties; some concerts 18+ or all ages)",
+     "area": "Station North (N Charles St)",
+     "description": "The former Metro Gallery at 1700 N Charles St, a single-room venue in the Station North arts district whose calendar pairs live gigs with some of the city's most established DJ dance parties.",
+     "djs": [
+      "METROSCHOCK — Baltimore's longest-running dark dance party, first Saturday monthly (residents Neska, Nicholai and Angel)",
+      "Bass and club nights with touring DJs (e.g. SOOHAN)",
+      "Themed DJ parties alongside the concert calendar"
+     ],
+     "dressCode": "Casual",
+     "entry": "Advance tickets via DICE or at the door",
+     "genres": [
+      "goth",
+      "industrial",
+      "synthwave",
+      "bass music"
+     ],
+     "hours": "Event-based; dance parties typically doors 9 PM until ~1–2 AM",
+     "name": "Metro Baltimore",
+     "priceTier": 1,
+     "prices": "Dance-party tickets typically $10–$15"
+    },
+    {
+     "age": "21+ (dance parties; many concerts all ages)",
+     "area": "Remington (N Howard St)",
+     "description": "A two-floor live-music institution at 2549 N Howard St whose calendar mixes concerts with recurring DJ dance parties; the upstairs room hosts the long-running '80s Dance Party and late-night club sets.",
+     "djs": [
+      "'80s Dance Party with DJ Fun Billy, monthly upstairs",
+      "Panda Den — DJ Pangelica's deconstructed club night",
+      "#FlashbackFridays with DJ Mills; Black Celebration dark-wave parties"
+     ],
+     "dressCode": "Casual; costumes encouraged on theme nights",
+     "entry": "Advance tickets online or at the door; some upstairs parties free",
+     "genres": [
+      "80s",
+      "new wave",
+      "dance",
+      "hyperpop"
+     ],
+     "hours": "Event-based; dance parties typically doors 9–10 PM until ~2 AM",
+     "name": "Ottobar",
+     "priceTier": 1,
+     "prices": "Dance-party tickets typically $10–$25; some upstairs nights free"
+    },
+    {
+     "age": "21+",
+     "area": "Downtown (N Paca St)",
+     "description": "A long-running downtown nightclub at 415 N Paca St with modern decor, plush VIP sections, hookah and bottle service, built around weekly Saturday and Sunday parties.",
+     "djs": [
+      "Select Saturdays with DJ Prince Stylez",
+      "LIV Select Sundays closing out the weekend",
+      "Resident and guest DJs on weekend bills"
+     ],
+     "dressCode": "Upscale casual; varies by event",
+     "entry": "Cover at the door; VIP sections and tables by reservation",
+     "genres": [
+      "hip hop",
+      "r&b",
+      "dance"
+     ],
+     "hours": "Sat–Sun 10 PM–2 AM",
+     "name": "Select Lounge",
+     "priceTier": 2,
+     "prices": "Cover varies by event; bottle-service sections priced per table"
+    }
+   ],
+   "flag": "🇺🇸",
+   "id": "baltimore",
+   "name": "Baltimore"
+  },
+  {
+   "clubs": [
+    {
+     "age": "21+",
+     "area": "Clarendon (Wilson Blvd)",
+     "description": "Arlington's largest nightlife venue: a 1930s art deco ballroom at 3185 Wilson Blvd working across three levels — the main ballroom dance floor with a 30-foot video wall, the Underground lounge below and The Deck rooftop above — mixing public club nights with private events and weddings.",
+     "djs": [
+      "Resident DJs on the main floor Fri–Sat",
+      "Skybreak Presents electronic nights with touring guests (James Kennedy, Knolldoll)",
+      "Thursday Country Dance Night with lessons and DJ-led open dancing"
+     ],
+     "dressCode": "Smart casual; dress-to-impress on big event nights",
+     "entry": "Ticketed on event nights via Eventbrite; some rooftop parties free with RSVP",
+     "genres": [
+      "house",
+      "pop",
+      "r&b",
+      "country"
+     ],
+     "hours": "Main floor public club nights Fri–Sat 9 PM–2 AM; The Deck rooftop Thu 5 PM–12 AM, Fri 5 PM–2 AM, Sat 3 PM–2 AM; Sun–Wed private events only",
+     "name": "Clarendon Ballroom",
+     "priceTier": 2,
+     "prices": "Event tickets typically from around $15; headline DJ nights cost more"
+    },
+    {
+     "age": "21+ for late-night party floors",
+     "area": "Clarendon (Wilson Blvd)",
+     "description": "Three-level Mexican cantina at 3165 Wilson Blvd with a 3,000 sq ft rooftop; the second floor and rooftop run as Clarendon's busiest late-night party rooms, with weekly Latin, reggaeton and hip-hop DJ programming over a restaurant and sports-bar base.",
+     "djs": [
+      "Tito's Fridays — reggaeton, top 40 and hip-hop across the 2nd floor and rooftop",
+      "Wednesday Latin Night plus RnB & Afrobeats nights",
+      "Perreo Garden Sunday rooftop day parties (reggaeton and dembow)"
+     ],
+     "dressCode": "Casual; smarter on weekend nights",
+     "entry": "Free entry most nights; special party nights may be ticketed",
+     "genres": [
+      "reggaeton",
+      "latin",
+      "hip hop",
+      "afrobeats"
+     ],
+     "hours": "Open daily until 2 AM (Mon from 3 PM, Tue–Thu 3 PM, Fri from 12 PM, Sat–Sun from 11 AM); DJ programming runs late Thu–Sun",
+     "name": "Don Tito",
+     "priceTier": 2,
+     "prices": "No standard cover; mid-range Clarendon drink prices, ticketed specials vary by event"
+    },
+    {
+     "age": "Varies by event — some shows 18+, most late nights 21+",
+     "area": "Clarendon (Clarendon Blvd)",
+     "description": "Live-music venue and tapas restaurant at 3100 Clarendon Blvd, in the space built out for the old Mister Days, built around a 20-foot stage and a large dance floor, with bands or DJ dance parties programmed nearly every night of the week.",
+     "djs": [
+      "Monday Latin Night — salsa and bachata lessons, then open dancing with DJ Leotz",
+      "Tuesday–Wednesday country dance nights with DJ-led line dancing",
+      "Thursday goth, industrial and darkwave dance parties; cover bands Fri–Sat 10 PM–1:30 AM"
+     ],
+     "dressCode": "Casual",
+     "entry": "Many weekly nights free; ticketed shows sold in advance and at the door",
+     "genres": [
+      "latin",
+      "country",
+      "rock",
+      "darkwave"
+     ],
+     "hours": "Open daily until 2 AM (Mon from 6 PM, Tue–Fri from 4 PM, Sat from 3 PM, Sun from 12 PM); headline sets usually 10 PM–1:30 AM",
+     "name": "The Renegade",
+     "priceTier": 1,
+     "prices": "Ticketed shows typically $5–$35 depending on the act; weekly dance nights often free or low cover"
+    },
+    {
+     "age": "21+",
+     "area": "Virginia Square (N Jackson St)",
+     "description": "Lebanese restaurant, hookah lounge and nightclub at 946 N Jackson St styled like a house — Library, Bedroom and Living Room spaces — that shifts into an international club program after dark, known for Arabic DJ nights and a long-running Sunday afrobeats party.",
+     "djs": [
+      "Resident DJs nightly alongside live Arabic bands",
+      "Touring Arabic DJ nights on select Fridays (e.g. DJ Habibeats)",
+      "Sunday '2nd Service' international night — afrobeats, amapiano, hip-hop and dancehall"
+     ],
+     "dressCode": "Night-party fashionable, per its event listings",
+     "entry": "Free entry before 11 PM on Sundays with RSVP; cover or tickets on special event nights",
+     "genres": [
+      "afrobeats",
+      "arabic",
+      "hip hop",
+      "amapiano"
+     ],
+     "hours": "Daily 5 PM–2 AM; Sunday international night 10 PM–2 AM",
+     "name": "Darna",
+     "priceTier": 3,
+     "prices": "Free entry early on Sundays with RSVP; recent headline DJ nights sold tiered tickets around $65–$75, with VIP tables from $600"
+    },
+    {
+     "age": "21+",
+     "area": "Clarendon (Wilson Blvd)",
+     "description": "Country-themed bar at 2854 Wilson Blvd — the former Whitlow's on Wilson space — billing itself as Arlington's only country bar, with a mechanical bull, a rooftop, weekly line dancing and DJ-led rodeo party nights.",
+     "djs": [
+      "Thursday line dancing with Southern Rhythm Line Dancing from 7 PM",
+      "Live DJs on the rooftop and at weekend rodeo parties",
+      "Live country acts on party nights"
+     ],
+     "dressCode": "Casual — boots and hats welcome",
+     "entry": "Free entry most nights; line dancing and special parties ticketed via its social links",
+     "genres": [
+      "country",
+      "pop"
+     ],
+     "hours": "Tue–Fri 5 PM–2 AM, Sat–Sun 1 PM–2 AM (per current listings)",
+     "name": "BOE",
+     "priceTier": 1,
+     "prices": "Budget drink specials on party nights — e.g. $3 domestics and $2.50 jello shots before 9 PM"
+    },
+    {
+     "age": "21+ (late nights)",
+     "area": "Clarendon (Clarendon Blvd)",
+     "description": "Sports bar and lounge at 3100 Clarendon Blvd, in the former Pamplona space, that adds a club element after dark: its own program runs a DJ every Thursday, Friday and Saturday night alongside live music and karaoke.",
+     "djs": [
+      "DJ nights Thu–Sat from 9 PM",
+      "Live music Wed–Sat, from 9 PM Thu–Sat",
+      "Karaoke Tuesdays from 8 PM"
+     ],
+     "dressCode": "Casual",
+     "entry": "Free entry",
+     "genres": [
+      "top 40",
+      "pop",
+      "rock"
+     ],
+     "hours": "Thu–Fri 4 PM–2 AM, Sat 11 AM–2 AM; Mon–Wed until 12 AM, Sun until 10 PM",
+     "name": "Hyde Social",
+     "priceTier": 2,
+     "prices": "No cover; standard Clarendon bar prices"
+    },
+    {
+     "age": "21+ (bar hours)",
+     "area": "Crystal City (23rd St S)",
+     "description": "Northern Virginia's only LGBTQ+, straight-friendly bar, at 555 23rd St S in Crystal City since 2001: a beach-themed bar and grill whose late program is built on karaoke, piano nights and the Saturday Freddie's Follies drag revue, with dancing after the shows.",
+     "djs": [
+      "Freddie's Follies drag show Saturdays at 9 PM, karaoke follows",
+      "Karaoke through the week, including the 1st-Thursday Gong Karaoke Contest",
+      "Piano bar Sundays with John Flynn"
+     ],
+     "dressCode": "Casual",
+     "entry": "$5 cover on Saturday nights (8 PM–midnight); otherwise free entry",
+     "genres": [
+      "pop",
+      "disco"
+     ],
+     "hours": "Mon–Fri 4 PM–2 AM, Sat–Sun 11 AM–2 AM",
+     "name": "Freddie's Beach Bar",
+     "priceTier": 1,
+     "prices": "$5 Saturday cover; moderate bar prices with a daily 4–8 PM happy hour"
+    },
+    {
+     "age": "All ages until 10 PM; 21+ after 10 PM",
+     "area": "Ballston (Ballston Quarter)",
+     "description": "Eatertainment venue in Ballston Quarter at 4238 Wilson Blvd — bowling, karaoke rooms and arcade games — that turns 21+ after 10 PM and runs DJ party formats including silent discos and '90s–'00s R&B After Dark nights.",
+     "djs": [
+      "Silent Disco nights with 3 DJs on separate channels",
+      "'90s–'00s R&B After Dark party series",
+      "DJs on Friday and Saturday party nights"
+     ],
+     "dressCode": "Casual",
+     "entry": "Free entry to the venue; party nights and activities ticketed or first-come",
+     "genres": [
+      "r&b",
+      "hip hop",
+      "pop"
+     ],
+     "hours": "Mon–Thu 11 AM–12 AM, Fri–Sat 11 AM–2 AM, Sun 11 AM–11 PM; 21+ from 10 PM daily",
+     "name": "Punch Bowl Social",
+     "priceTier": 2,
+     "prices": "No cover most nights; bowling, karaoke and games priced per activity, special events ticketed"
+    },
+    {
+     "age": "21+ (late nights)",
+     "area": "Shirlington (Campbell Ave)",
+     "description": "Space-themed beer hall at 4001 Campbell Ave in Shirlington whose '1969' room hosts DJ nights every Friday and Saturday — the main late-night dance option in the Shirlington village — over a beer hall open daily until 2 AM.",
+     "djs": [
+      "DJ Nights in 1969 every Fri & Sat",
+      "Guest DJ events such as Bass On Tap (top 40, rock, R&B and disco bass) from 9 PM",
+      "Karaoke Saturdays at 10 PM"
+     ],
+     "dressCode": "Casual",
+     "entry": "Free entry",
+     "genres": [
+      "electronic",
+      "top 40",
+      "disco"
+     ],
+     "hours": "Open daily until 2 AM (from 11 AM Mon–Fri, 10 AM Sat–Sun); DJ nights Fri–Sat from around 9–10 PM",
+     "name": "Astro Beer Hall",
+     "priceTier": 1,
+     "prices": "No cover; beer-hall prices"
+    }
+   ],
+   "flag": "🇺🇸",
+   "id": "arlington",
+   "name": "Arlington"
   }
  ]
 }

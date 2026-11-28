@@ -57,6 +57,7 @@ CITY_COUNTRY = {
     "oranjestad": "AW", "maldives": "MV",
     "capetown": "ZA", "durban": "ZA", "addisababa": "ET",
     "washingtondc": "US",
+    "baltimore": "US", "arlington": "US",
 }
 CITY_TIMEZONE = {
     "nyc": "America/New_York", "miami": "America/New_York",
@@ -83,6 +84,7 @@ CITY_TIMEZONE = {
     "capetown": "Africa/Johannesburg", "durban": "Africa/Johannesburg",
     "addisababa": "Africa/Addis_Ababa",
     "washingtondc": "America/New_York",
+    "baltimore": "America/New_York", "arlington": "America/New_York",
 }
 
 # Normalized club-name -> extra venue-name fragments that count as a match.
