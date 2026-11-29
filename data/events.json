@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-28T06:12:54.717171+00:00",
+ "generated_at": "2026-11-29T06:12:50.065592+00:00",
  "cities": [
   {
    "cityId": "london",
@@ -15,18 +15,6 @@
    "cityId": "dubai",
    "timezone": "Asia/Dubai",
    "events": [
-    {
-     "id": "Z698xZ52Z16vOY4Sf3",
-     "name": "Skyline Saturdays Presents RAFAEL",
-     "clubName": "The Penthouse",
-     "clubIndex": 4,
-     "localDate": "2026-11-28",
-     "localTime": "22:00:00",
-     "timezone": "Asia/Dubai",
-     "venue": "The Penthouse | FIVE Palm",
-     "url": "https://ticketmaster.evyy.net/c/1815238/2038771/23904?u=https%3A%2F%2Fwww.ticketmaster.ae%2Fevent%2Fskyline-saturdays-presents-rafael-tickets%2F1830573512&utm_medium=affiliate",
-     "source": "ticketmaster"
-    },
     {
      "id": "Z698xZ52Z16vuzbdPx",
      "name": "HOUSE RULES | Nic Fanciulli",
@@ -45,30 +33,6 @@
    "cityId": "nyc",
    "timezone": "America/New_York",
    "events": [
-    {
-     "id": "Z7r9jZ1AAvOox",
-     "name": "Mathame - Ages 21+",
-     "clubName": "Pacha New York",
-     "clubIndex": 7,
-     "localDate": "2026-11-28",
-     "localTime": "22:00:00",
-     "timezone": "America/New_York",
-     "venue": "Pacha New York",
-     "url": "https://ticketmaster.evyy.net/c/1815238/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fevent%2FZ7r9jZ1AAvOox&utm_medium=affiliate",
-     "source": "ticketmaster"
-    },
-    {
-     "id": "Z7r9jZ1AA7PPf",
-     "name": "M.E.A.T. x Webster Hall - Adham + Suri + More - Ages 21+",
-     "clubName": "Webster Hall",
-     "clubIndex": 0,
-     "localDate": "2026-11-28",
-     "localTime": "22:30:00",
-     "timezone": "America/New_York",
-     "venue": "Webster Hall",
-     "url": "https://ticketmaster.evyy.net/c/1815238/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fevent%2FZ7r9jZ1AA7PPf&utm_medium=affiliate",
-     "source": "ticketmaster"
-    },
     {
      "id": "Z7r9jZ1AAvI4O",
      "name": "Ingrid Michaelson 20th Annual Holiday Hop - Ages 16+",
@@ -200,6 +164,30 @@
      "venue": "Webster Hall",
      "url": "https://ticketmaster.evyy.net/c/1815238/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fevent%2FZ7r9jZ1AAv7-b&utm_medium=affiliate",
      "source": "ticketmaster"
+    },
+    {
+     "id": "Z7r9jZ1AAvarF",
+     "name": "Lucy Bedroque - Ages 16+",
+     "clubName": "Webster Hall",
+     "clubIndex": 0,
+     "localDate": "2026-12-12",
+     "localTime": "19:30:00",
+     "timezone": "America/New_York",
+     "venue": "Webster Hall",
+     "url": "https://ticketmaster.evyy.net/c/1815238/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fevent%2FZ7r9jZ1AAvarF&utm_medium=affiliate",
+     "source": "ticketmaster"
+    },
+    {
+     "id": "Z7r9jZ1AAeeqK",
+     "name": "Nic Fanciulli & Friends - Ages 21+",
+     "clubName": "Pacha New York",
+     "clubIndex": 7,
+     "localDate": "2026-12-12",
+     "localTime": "22:00:00",
+     "timezone": "America/New_York",
+     "venue": "Pacha New York",
+     "url": "https://ticketmaster.evyy.net/c/1815238/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fevent%2FZ7r9jZ1AAeeqK&utm_medium=affiliate",
+     "source": "ticketmaster"
     }
    ]
   },
@@ -235,18 +223,6 @@
    "cityId": "vegas",
    "timezone": "America/Los_Angeles",
    "events": [
-    {
-     "id": "Z7r9jZ1AAv9Cv",
-     "name": "Loud Luxury - Ages 21+",
-     "clubName": "XS Nightclub",
-     "clubIndex": 1,
-     "localDate": "2026-11-27",
-     "localTime": "22:30:00",
-     "timezone": "America/Los_Angeles",
-     "venue": "XS Nightclub at Wynn Las Vegas",
-     "url": "https://ticketmaster.evyy.net/c/1815238/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fevent%2FZ7r9jZ1AAv9Cv&utm_medium=affiliate",
-     "source": "ticketmaster"
-    },
     {
      "id": "Z7r9jZ1AAv9Cd",
      "name": "Diplo - Ages 21+",
@@ -448,6 +424,16 @@
   {
    "cityId": "durban",
    "timezone": "Africa/Johannesburg",
+   "events": []
+  },
+  {
+   "cityId": "baltimore",
+   "timezone": "America/New_York",
+   "events": []
+  },
+  {
+   "cityId": "arlington",
+   "timezone": "America/New_York",
    "events": []
   }
  ]
