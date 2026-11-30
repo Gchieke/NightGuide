@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T06:12:50.065592+00:00",
+ "generated_at": "2026-11-30T06:12:38.739518+00:00",
  "cities": [
   {
    "cityId": "london",
@@ -224,18 +224,6 @@
    "timezone": "America/Los_Angeles",
    "events": [
     {
-     "id": "Z7r9jZ1AAv9Cd",
-     "name": "Diplo - Ages 21+",
-     "clubName": "XS Nightclub",
-     "clubIndex": 1,
-     "localDate": "2026-11-28",
-     "localTime": "22:30:00",
-     "timezone": "America/Los_Angeles",
-     "venue": "XS Nightclub at Wynn Las Vegas",
-     "url": "https://ticketmaster.evyy.net/c/1815238/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fevent%2FZ7r9jZ1AAv9Cd&utm_medium=affiliate",
-     "source": "ticketmaster"
-    },
-    {
      "id": "Z7r9jZ1AAv9Ck",
      "name": "Kaskade - Ages 21+",
      "clubName": "XS Nightclub",
@@ -257,6 +245,18 @@
      "timezone": "America/Los_Angeles",
      "venue": "XS Nightclub at Wynn Las Vegas",
      "url": "https://ticketmaster.evyy.net/c/1815238/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fevent%2FZ7r9jZ1AAZMaz&utm_medium=affiliate",
+     "source": "ticketmaster"
+    },
+    {
+     "id": "Z7r9jZ1AAv9C6",
+     "name": "Diplo - Ages 21+",
+     "clubName": "XS Nightclub",
+     "clubIndex": 1,
+     "localDate": "2026-12-12",
+     "localTime": "22:30:00",
+     "timezone": "America/Los_Angeles",
+     "venue": "XS Nightclub at Wynn Las Vegas",
+     "url": "https://ticketmaster.evyy.net/c/1815238/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fevent%2FZ7r9jZ1AAv9C6&utm_medium=affiliate",
      "source": "ticketmaster"
     }
    ]
