@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-30T06:12:38.739518+00:00",
+ "generated_at": "2026-12-01T06:12:46.023461+00:00",
  "cities": [
   {
    "cityId": "london",
@@ -194,20 +194,7 @@
   {
    "cityId": "berlin",
    "timezone": "Europe/Berlin",
-   "events": [
-    {
-     "id": "Z698xZC2Z1kq0A9u4",
-     "name": "YAEGER - Seasick Tour 2026",
-     "clubName": "Berghain",
-     "clubIndex": 0,
-     "localDate": "2026-11-30",
-     "localTime": "20:00:00",
-     "timezone": "Europe/Berlin",
-     "venue": "Kantine am Berghain",
-     "url": "https://ticketmaster.evyy.net/c/1815238/2038753/23890?u=https%3A%2F%2Fwww.ticketmaster.de%2Fevent%2Fyaeger-seasick-tour-2026-tickets%2F764157355%3Flanguage%3Den-us&utm_medium=affiliate",
-     "source": "ticketmaster"
-    }
-   ]
+   "events": []
   },
   {
    "cityId": "ibiza",
