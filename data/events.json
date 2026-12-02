@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T06:12:46.023461+00:00",
+ "generated_at": "2026-12-02T06:12:54.498569+00:00",
  "cities": [
   {
    "cityId": "london",
@@ -25,6 +25,18 @@
      "timezone": "Asia/Dubai",
      "venue": "The Penthouse | FIVE Palm",
      "url": "https://ticketmaster.evyy.net/c/1815238/2038771/23904?u=https%3A%2F%2Fwww.ticketmaster.ae%2Fevent%2Fhouse-rules-%257C-nic-fanciulli-tickets%2F1378603962&utm_medium=affiliate",
+     "source": "ticketmaster"
+    },
+    {
+     "id": "Z698xZ52Z16vAZqfvb",
+     "name": "ERAN & CHARMEINE | House Rules",
+     "clubName": "The Penthouse",
+     "clubIndex": 4,
+     "localDate": "2026-12-12",
+     "localTime": "22:00:00",
+     "timezone": "Asia/Dubai",
+     "venue": "The Penthouse | FIVE Palm",
+     "url": "https://ticketmaster.evyy.net/c/1815238/2038771/23904?u=https%3A%2F%2Fwww.ticketmaster.ae%2Fevent%2Feran--charmeine-%257C-house-rules-tickets%2F1140754058&utm_medium=affiliate",
      "source": "ticketmaster"
     }
    ]
