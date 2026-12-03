@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T06:12:54.498569+00:00",
+ "generated_at": "2026-12-03T06:12:23.199002+00:00",
  "cities": [
   {
    "cityId": "london",
@@ -15,6 +15,18 @@
    "cityId": "dubai",
    "timezone": "Asia/Dubai",
    "events": [
+    {
+     "id": "Z698xZ52Z16vo3rdJ3",
+     "name": "HITTY | MASH-UP FRIDAYS",
+     "clubName": "The Penthouse",
+     "clubIndex": 4,
+     "localDate": "2026-12-04",
+     "localTime": "22:00:00",
+     "timezone": "Asia/Dubai",
+     "venue": "The Penthouse | FIVE Palm",
+     "url": "https://ticketmaster.evyy.net/c/1815238/2038771/23904?u=https%3A%2F%2Fwww.ticketmaster.ae%2Fevent%2Fhitty-%257C-mash-up-fridays-tickets%2F1452783992&utm_medium=affiliate",
+     "source": "ticketmaster"
+    },
     {
      "id": "Z698xZ52Z16vuzbdPx",
      "name": "HOUSE RULES | Nic Fanciulli",
