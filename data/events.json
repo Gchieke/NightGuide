@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T06:12:43.952170+00:00",
+ "generated_at": "2026-12-05T06:12:44.541048+00:00",
  "cities": [
   {
    "cityId": "london",
@@ -15,18 +15,6 @@
    "cityId": "dubai",
    "timezone": "Asia/Dubai",
    "events": [
-    {
-     "id": "Z698xZ52Z16vo3rdJ3",
-     "name": "HITTY | MASH-UP FRIDAYS",
-     "clubName": "The Penthouse",
-     "clubIndex": 4,
-     "localDate": "2026-12-04",
-     "localTime": "22:00:00",
-     "timezone": "Asia/Dubai",
-     "venue": "The Penthouse | FIVE Palm",
-     "url": "https://ticketmaster.evyy.net/c/1815238/2038771/23904?u=https%3A%2F%2Fwww.ticketmaster.ae%2Fevent%2Fhitty-%257C-mash-up-fridays-tickets%2F1452783992&utm_medium=affiliate",
-     "source": "ticketmaster"
-    },
     {
      "id": "Z698xZ52Z16vuzbdPx",
      "name": "HOUSE RULES | Nic Fanciulli",
@@ -50,6 +38,18 @@
      "venue": "The Penthouse | FIVE Palm",
      "url": "https://ticketmaster.evyy.net/c/1815238/2038771/23904?u=https%3A%2F%2Fwww.ticketmaster.ae%2Fevent%2Feran--charmeine-%257C-house-rules-tickets%2F1140754058&utm_medium=affiliate",
      "source": "ticketmaster"
+    },
+    {
+     "id": "Z698xZ52Z16vQAFd4v",
+     "name": "HOUSE RULES | BUTCH",
+     "clubName": "The Penthouse",
+     "clubIndex": 4,
+     "localDate": "2026-12-19",
+     "localTime": "22:00:00",
+     "timezone": "Asia/Dubai",
+     "venue": "The Penthouse | FIVE Palm",
+     "url": "https://ticketmaster.evyy.net/c/1815238/2038771/23904?u=https%3A%2F%2Fwww.ticketmaster.ae%2Fevent%2Fhouse-rules-%257C-butch-tickets%2F1685203541&utm_medium=affiliate",
+     "source": "ticketmaster"
     }
    ]
   },
@@ -57,30 +57,6 @@
    "cityId": "nyc",
    "timezone": "America/New_York",
    "events": [
-    {
-     "id": "Z7r9jZ1A7Pg--",
-     "name": "Shintaro Sakamoto (16 and Over)",
-     "clubName": "Webster Hall",
-     "clubIndex": 0,
-     "localDate": "2026-12-04",
-     "localTime": "19:30:00",
-     "timezone": "America/New_York",
-     "venue": "Webster Hall",
-     "url": "https://ticketmaster.evyy.net/c/1815238/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fevent%2FZ7r9jZ1A7Pg--&utm_medium=affiliate",
-     "source": "ticketmaster"
-    },
-    {
-     "id": "Z7r9jZ1AA7kF4",
-     "name": "DJ Mandy (18 and Over)",
-     "clubName": "Webster Hall",
-     "clubIndex": 0,
-     "localDate": "2026-12-04",
-     "localTime": "23:55:00",
-     "timezone": "America/New_York",
-     "venue": "Webster Hall",
-     "url": "https://ticketmaster.evyy.net/c/1815238/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fevent%2FZ7r9jZ1AA7kF4&utm_medium=affiliate",
-     "source": "ticketmaster"
-    },
     {
      "id": "Z7r9jZ1A7P8qE",
      "name": "Dexter and The Moonrocks (16 and Over)",
@@ -199,6 +175,42 @@
      "timezone": "America/New_York",
      "venue": "Pacha New York",
      "url": "https://ticketmaster.evyy.net/c/1815238/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fevent%2FZ7r9jZ1AAeeqK&utm_medium=affiliate",
+     "source": "ticketmaster"
+    },
+    {
+     "id": "Z7r9jZ1A7OkPF",
+     "name": "Xaviersobased",
+     "clubName": "Webster Hall",
+     "clubIndex": 0,
+     "localDate": "2026-12-18",
+     "localTime": "20:00:00",
+     "timezone": "America/New_York",
+     "venue": "Webster Hall",
+     "url": "https://ticketmaster.evyy.net/c/1815238/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fevent%2FZ7r9jZ1A7OkPF&utm_medium=affiliate",
+     "source": "ticketmaster"
+    },
+    {
+     "id": "Z7r9jZ1AAAK1Z",
+     "name": "Club 1BD ft. Durand Bernarr (21 and Over)",
+     "clubName": "Webster Hall",
+     "clubIndex": 0,
+     "localDate": "2026-12-18",
+     "localTime": "20:00:00",
+     "timezone": "America/New_York",
+     "venue": "Webster Hall",
+     "url": "https://ticketmaster.evyy.net/c/1815238/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fevent%2FZ7r9jZ1AAAK1Z&utm_medium=affiliate",
+     "source": "ticketmaster"
+    },
+    {
+     "id": "Z7r9jZ1AAvxfV",
+     "name": "Nora en Pure - Ages 21+",
+     "clubName": "Pacha New York",
+     "clubIndex": 7,
+     "localDate": "2026-12-18",
+     "localTime": "22:00:00",
+     "timezone": "America/New_York",
+     "venue": "Pacha New York",
+     "url": "https://ticketmaster.evyy.net/c/1815238/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fevent%2FZ7r9jZ1AAvxfV&utm_medium=affiliate",
      "source": "ticketmaster"
     }
    ]
