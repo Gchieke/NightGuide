@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T06:12:49.661908+00:00",
+ "generated_at": "2026-12-07T06:12:36.008610+00:00",
  "cities": [
   {
    "cityId": "london",
@@ -45,18 +45,6 @@
    "cityId": "nyc",
    "timezone": "America/New_York",
    "events": [
-    {
-     "id": "Z7r9jZ1A7P-q8",
-     "name": "Dexter and The Moonrocks (16 and Over)",
-     "clubName": "Webster Hall",
-     "clubIndex": 0,
-     "localDate": "2026-12-06",
-     "localTime": "19:30:00",
-     "timezone": "America/New_York",
-     "venue": "Webster Hall",
-     "url": "https://ticketmaster.evyy.net/c/1815238/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fevent%2FZ7r9jZ1A7P-q8&utm_medium=affiliate",
-     "source": "ticketmaster"
-    },
     {
      "id": "Z7r9jZ1AAeaoE",
      "name": "Hunxho - Ages 18+",
@@ -210,18 +198,6 @@
    "cityId": "vegas",
    "timezone": "America/Los_Angeles",
    "events": [
-    {
-     "id": "Z7r9jZ1AAZMaz",
-     "name": "Diplo - Ages 21+",
-     "clubName": "XS Nightclub",
-     "clubIndex": 1,
-     "localDate": "2026-12-05",
-     "localTime": "22:30:00",
-     "timezone": "America/Los_Angeles",
-     "venue": "XS Nightclub at Wynn Las Vegas",
-     "url": "https://ticketmaster.evyy.net/c/1815238/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fevent%2FZ7r9jZ1AAZMaz&utm_medium=affiliate",
-     "source": "ticketmaster"
-    },
     {
      "id": "Z7r9jZ1AAv9C6",
      "name": "Diplo - Ages 21+",
