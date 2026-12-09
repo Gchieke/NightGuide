@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T06:12:23.857654+00:00",
+ "generated_at": "2026-12-09T06:12:30.216560+00:00",
  "cities": [
   {
    "cityId": "london",
@@ -45,18 +45,6 @@
    "cityId": "nyc",
    "timezone": "America/New_York",
    "events": [
-    {
-     "id": "Z7r9jZ1A7P3vz",
-     "name": "Jalen NGonda (16 and Over)",
-     "clubName": "Webster Hall",
-     "clubIndex": 0,
-     "localDate": "2026-12-08",
-     "localTime": "20:00:00",
-     "timezone": "America/New_York",
-     "venue": "Webster Hall",
-     "url": "https://ticketmaster.evyy.net/c/1815238/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fevent%2FZ7r9jZ1A7P3vz&utm_medium=affiliate",
-     "source": "ticketmaster"
-    },
     {
      "id": "Z7r9jZ1A70PGY",
      "name": "Shakey Graves w/ Jobi Riccio",
