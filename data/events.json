@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T06:12:10.983853+00:00",
+ "generated_at": "2026-12-11T06:12:10.483132+00:00",
  "cities": [
   {
    "cityId": "london",
@@ -45,18 +45,6 @@
    "cityId": "nyc",
    "timezone": "America/New_York",
    "events": [
-    {
-     "id": "Z7r9jZ1A70PGY",
-     "name": "Shakey Graves w/ Jobi Riccio",
-     "clubName": "Webster Hall",
-     "clubIndex": 0,
-     "localDate": "2026-12-09",
-     "localTime": "20:00:00",
-     "timezone": "America/New_York",
-     "venue": "Webster Hall",
-     "url": "https://ticketmaster.evyy.net/c/1815238/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fevent%2FZ7r9jZ1A70PGY&utm_medium=affiliate",
-     "source": "ticketmaster"
-    },
     {
      "id": "Z7r9jZ1AAvVp6",
      "name": "Chicks In The Office - Ages 18+",
