@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T06:12:10.483132+00:00",
+ "generated_at": "2026-12-12T06:12:11.072156+00:00",
  "cities": [
   {
    "cityId": "london",
@@ -38,6 +38,18 @@
      "venue": "The Penthouse | FIVE Palm",
      "url": "https://ticketmaster.evyy.net/c/1815238/2038771/23904?u=https%3A%2F%2Fwww.ticketmaster.ae%2Fevent%2Fhouse-rules-%257C-butch-tickets%2F1685203541&utm_medium=affiliate",
      "source": "ticketmaster"
+    },
+    {
+     "id": "Z698xZ52Z16vo_Q7FE",
+     "name": "SVEN VÄTH | House Rules",
+     "clubName": "The Penthouse",
+     "clubIndex": 4,
+     "localDate": "2026-12-26",
+     "localTime": "22:00:00",
+     "timezone": "Asia/Dubai",
+     "venue": "The Penthouse | FIVE Palm",
+     "url": "https://ticketmaster.evyy.net/c/1815238/2038771/23904?u=https%3A%2F%2Fwww.ticketmaster.ae%2Fevent%2Fsven-vath-%257C-house-rules-tickets%2F1459684227&utm_medium=affiliate",
+     "source": "ticketmaster"
     }
    ]
   },
@@ -45,18 +57,6 @@
    "cityId": "nyc",
    "timezone": "America/New_York",
    "events": [
-    {
-     "id": "Z7r9jZ1AAvVp6",
-     "name": "Chicks In The Office - Ages 18+",
-     "clubName": "Webster Hall",
-     "clubIndex": 0,
-     "localDate": "2026-12-10",
-     "localTime": "20:00:00",
-     "timezone": "America/New_York",
-     "venue": "Webster Hall",
-     "url": "https://ticketmaster.evyy.net/c/1815238/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fevent%2FZ7r9jZ1AAvVp6&utm_medium=affiliate",
-     "source": "ticketmaster"
-    },
     {
      "id": "Z7r9jZ1AAveb9",
      "name": "Lucy Bedroque - Ages 16+",
