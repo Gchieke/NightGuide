@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T06:12:11.072156+00:00",
+ "generated_at": "2026-12-13T06:12:09.987808+00:00",
  "cities": [
   {
    "cityId": "london",
@@ -15,18 +15,6 @@
    "cityId": "dubai",
    "timezone": "Asia/Dubai",
    "events": [
-    {
-     "id": "Z698xZ52Z16vAZqfvb",
-     "name": "ERAN & CHARMEINE | House Rules",
-     "clubName": "The Penthouse",
-     "clubIndex": 4,
-     "localDate": "2026-12-12",
-     "localTime": "22:00:00",
-     "timezone": "Asia/Dubai",
-     "venue": "The Penthouse | FIVE Palm",
-     "url": "https://ticketmaster.evyy.net/c/1815238/2038771/23904?u=https%3A%2F%2Fwww.ticketmaster.ae%2Fevent%2Feran--charmeine-%257C-house-rules-tickets%2F1140754058&utm_medium=affiliate",
-     "source": "ticketmaster"
-    },
     {
      "id": "Z698xZ52Z16vQAFd4v",
      "name": "HOUSE RULES | BUTCH",
@@ -57,18 +45,6 @@
    "cityId": "nyc",
    "timezone": "America/New_York",
    "events": [
-    {
-     "id": "Z7r9jZ1AAveb9",
-     "name": "Lucy Bedroque - Ages 16+",
-     "clubName": "Webster Hall",
-     "clubIndex": 0,
-     "localDate": "2026-12-11",
-     "localTime": "19:30:00",
-     "timezone": "America/New_York",
-     "venue": "Webster Hall",
-     "url": "https://ticketmaster.evyy.net/c/1815238/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fevent%2FZ7r9jZ1AAveb9&utm_medium=affiliate",
-     "source": "ticketmaster"
-    },
     {
      "id": "Z7r9jZ1AAv7-b",
      "name": "Amtrac - Ages 18+",
