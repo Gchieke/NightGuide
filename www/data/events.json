@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T06:12:09.987808+00:00",
+ "generated_at": "2026-12-14T06:37:11.057144+00:00",
  "cities": [
   {
    "cityId": "london",
@@ -45,42 +45,6 @@
    "cityId": "nyc",
    "timezone": "America/New_York",
    "events": [
-    {
-     "id": "Z7r9jZ1AAv7-b",
-     "name": "Amtrac - Ages 18+",
-     "clubName": "Webster Hall",
-     "clubIndex": 0,
-     "localDate": "2026-12-12",
-     "localTime": null,
-     "timezone": "America/New_York",
-     "venue": "Webster Hall",
-     "url": "https://ticketmaster.evyy.net/c/1815238/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fevent%2FZ7r9jZ1AAv7-b&utm_medium=affiliate",
-     "source": "ticketmaster"
-    },
-    {
-     "id": "Z7r9jZ1AAvarF",
-     "name": "Lucy Bedroque - Ages 16+",
-     "clubName": "Webster Hall",
-     "clubIndex": 0,
-     "localDate": "2026-12-12",
-     "localTime": "19:30:00",
-     "timezone": "America/New_York",
-     "venue": "Webster Hall",
-     "url": "https://ticketmaster.evyy.net/c/1815238/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fevent%2FZ7r9jZ1AAvarF&utm_medium=affiliate",
-     "source": "ticketmaster"
-    },
-    {
-     "id": "Z7r9jZ1AAeeqK",
-     "name": "Nic Fanciulli & Friends - Ages 21+",
-     "clubName": "Pacha New York",
-     "clubIndex": 7,
-     "localDate": "2026-12-12",
-     "localTime": "22:00:00",
-     "timezone": "America/New_York",
-     "venue": "Pacha New York",
-     "url": "https://ticketmaster.evyy.net/c/1815238/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fevent%2FZ7r9jZ1AAeeqK&utm_medium=affiliate",
-     "source": "ticketmaster"
-    },
     {
      "id": "Z7r9jZ1A7OkPF",
      "name": "Xaviersobased",
@@ -137,20 +101,7 @@
   {
    "cityId": "vegas",
    "timezone": "America/Los_Angeles",
-   "events": [
-    {
-     "id": "Z7r9jZ1AAv9C6",
-     "name": "Diplo - Ages 21+",
-     "clubName": "XS Nightclub",
-     "clubIndex": 1,
-     "localDate": "2026-12-12",
-     "localTime": "22:30:00",
-     "timezone": "America/Los_Angeles",
-     "venue": "XS Nightclub at Wynn Las Vegas",
-     "url": "https://ticketmaster.evyy.net/c/1815238/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fevent%2FZ7r9jZ1AAv9C6&utm_medium=affiliate",
-     "source": "ticketmaster"
-    }
-   ]
+   "events": []
   },
   {
    "cityId": "paris",
