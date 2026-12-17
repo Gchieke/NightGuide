@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T15:27:13.458455+00:00",
+ "generated_at": "2026-12-17T15:27:13.285153+00:00",
  "cities": [
   {
    "cityId": "london",
@@ -49,6 +49,18 @@
      "timezone": "Asia/Dubai",
      "venue": "The Penthouse | FIVE Palm",
      "url": "https://ticketmaster.evyy.net/c/1815238/2038771/23904?u=https%3A%2F%2Fwww.ticketmaster.ae%2Fevent%2Flost-frequencies-tickets%2F1364071274&utm_medium=affiliate",
+     "source": "ticketmaster"
+    },
+    {
+     "id": "Z698xZ52Z1k7Po8po",
+     "name": "INDO WAREHOUSE | NEW YEAR’S EVE",
+     "clubName": "The Penthouse",
+     "clubIndex": 4,
+     "localDate": "2026-12-31",
+     "localTime": "20:00:00",
+     "timezone": "Asia/Dubai",
+     "venue": "The Penthouse | FIVE Palm",
+     "url": "https://ticketmaster.evyy.net/c/1815238/2038771/23904?u=https%3A%2F%2Fwww.ticketmaster.ae%2Fevent%2Findo-warehouse-%257C-new-years-eve-tickets%2F125450591&utm_medium=affiliate",
      "source": "ticketmaster"
     }
    ]
