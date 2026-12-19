@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T15:27:14.714860+00:00",
+ "generated_at": "2026-12-19T15:27:11.804795+00:00",
  "cities": [
   {
    "cityId": "london",
@@ -61,6 +61,18 @@
      "timezone": "Asia/Dubai",
      "venue": "The Penthouse | FIVE Palm",
      "url": "https://ticketmaster.evyy.net/c/1815238/2038771/23904?u=https%3A%2F%2Fwww.ticketmaster.ae%2Fevent%2Findo-warehouse-%257C-new-years-eve-tickets%2F125450591&utm_medium=affiliate",
+     "source": "ticketmaster"
+    },
+    {
+     "id": "Z698xZ52Z16vv9184e",
+     "name": "WADE | House Rules",
+     "clubName": "The Penthouse",
+     "clubIndex": 4,
+     "localDate": "2027-01-02",
+     "localTime": "22:00:00",
+     "timezone": "Asia/Dubai",
+     "venue": "The Penthouse | FIVE Palm",
+     "url": "https://ticketmaster.evyy.net/c/1815238/2038771/23904?u=https%3A%2F%2Fwww.ticketmaster.ae%2Fevent%2Fwade-%257C-house-rules-tickets%2F1057290542&utm_medium=affiliate",
      "source": "ticketmaster"
     }
    ]
