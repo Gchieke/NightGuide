@@ -1,24 +1,37 @@
 #!/usr/bin/env python3
 """Fetch ticketed events from Ticketmaster for NightGuide clubs.
 
-Strategy (v2, 2026-11-21): the shared Ticketmaster connector key has a
-per-user request limit that a full 377-club sweep keeps hitting (429s,
-zero usable data for days). Ticketmaster keyword search matches venue
-names, so there is no single broad city query that surfaces events at
-our specific venues — the savings have to come from searching fewer
-venues per night, more cleverly:
+Strategy (v3, 2026-12-21): the shared Ticketmaster connector key has a
+per-user request limit, and by the time this sweep runs only ~12
+successful searches a day get through before rate-limits start.
+Strategy v2 searched depth-first in a fixed city order (London, Lagos,
+Dubai, ... at ~4 clubs each), so those first cities consumed the whole
+day's quota and the other 40 cities were never searched fresh.
 
-- Every night: each city's first two clubs (the curated lists lead with
-  the flagship venues) plus any club that produced an event last run.
-- Plus a rotating slice of 2 more clubs per city per night, so the
-  whole list is covered every few nights (events are fetched 14 days
-  out, so rotation never misses an event before it happens).
+v3 is breadth-first with a rotating start city:
+
+- Pass 1: ONE flagship club (list head) per city, cities in an order
+  that rotates daily. The start offset persists in
+  tools/rotation-state.json ("__city_offset__") and advances to the
+  first city whose pass-1 search did not succeed, so with ~12
+  successful searches a day, 12 different cities are covered daily and
+  all 43 cities in about 4 days. Events are fetched 14 days out, so
+  rotation never misses an event before it happens.
+- Pass 2 (only if quota remains): clubs that produced an event last
+  run, same rotated city order.
+- Pass 3: each city's second club.
+- Pass 4: a rotating slice of 2 more clubs per city (per-city offset
+  in the same state file), so the whole list is covered over time.
 - Results MERGE with the previous file per club: a club that was
   searched successfully tonight has its old events replaced; a club
   whose search failed (e.g. rate-limited) keeps its still-upcoming
   events. One bad night no longer means a stale or wiped site.
-- If the night is a total quota wipeout (zero successful searches),
-  the previous file is kept untouched and the run fails loudly.
+- If the run is a total quota wipeout (zero successful searches), the
+  previous file and the rotation state are kept untouched and the run
+  fails loudly — the same start city is retried next run.
+
+Run with --dry-run to print the planned search order without calling
+the API or writing anything.
 
 Polite by design: ~0.6s between API calls, per-club errors are logged
 and skipped, the run never crashes on a single failure.
@@ -38,10 +51,10 @@ EVENTS_JSON = ROOT / "data" / "events.json"
 STATE_JSON = ROOT / "tools" / "rotation-state.json"
 TM = "/opt/hatch/bin/ticketmaster"
 
-FLAGSHIP_PER_CITY = 2     # first N clubs in each city, searched nightly
-ROTATION_PER_CITY = 2     # additional clubs per city, rotated nightly
+ROTATION_PER_CITY = 2     # pass-4 rotating clubs per city
 SLEEP_S = 0.6             # politeness between API calls
 QUOTA_STORM_LIMIT = 15    # consecutive rate-limits before aborting early
+CITY_OFFSET_KEY = "__city_offset__"   # rotation-state key: start city index
 
 CITY_COUNTRY = {
     "nyc": "US", "miami": "US", "vegas": "US",
@@ -212,33 +225,70 @@ def load_state():
         return {}
 
 
-def pick_clubs(clubs, prev_events, offset):
-    """Club indices to search tonight for one city.
+def build_plan(cities, prev_by_city, state):
+    """Breadth-first search plan: list of (city, club_index, kind).
 
-    Flagships (list head) + last run's producers + a rotating slice.
-    Returns (indices_in_order, rotating_indices).
+    Pass 1: flagship (index 0) of every city, in rotated city order.
+    Pass 2: last run's producer clubs. Pass 3: second club per city.
+    Pass 4: rotating slice per city. A club appears at most once, in
+    its earliest pass. Returns (tasks, rotated_cities, start_offset).
     """
-    n = len(clubs)
-    picked = []
-    for i in range(min(FLAGSHIP_PER_CITY, n)):
-        picked.append(i)
-    producer_names = {e.get("clubName") for e in prev_events}
-    for i, club in enumerate(clubs):
-        if club.get("name") in producer_names and i not in picked:
-            picked.append(i)
-    rotating = []
-    if n > len(picked):
-        start = offset % n
-        for k in range(n):
-            i = (start + k) % n
-            if i not in picked:
-                rotating.append(i)
-            if len(rotating) >= ROTATION_PER_CITY:
+    eligible = [c for c in cities if CITY_COUNTRY.get(c["id"]) and c["clubs"]]
+    if not eligible:
+        return [], [], 0
+    start_offset = int(state.get(CITY_OFFSET_KEY, 0) or 0) % len(eligible)
+    rotated = eligible[start_offset:] + eligible[:start_offset]
+
+    tasks = []
+    planned = {c["id"]: set() for c in rotated}
+
+    def add(city, idx, kind):
+        if 0 <= idx < len(city["clubs"]) and idx not in planned[city["id"]]:
+            planned[city["id"]].add(idx)
+            tasks.append((city, idx, kind))
+
+    for city in rotated:                       # pass 1: breadth
+        add(city, 0, "flagship")
+    for city in rotated:                       # pass 2: producers
+        producer_names = {e.get("clubName")
+                          for e in prev_by_city.get(city["id"], [])}
+        for i, club in enumerate(city["clubs"]):
+            if club.get("name") in producer_names:
+                add(city, i, "producer")
+    for city in rotated:                       # pass 3: second club
+        add(city, 1, "second")
+    for city in rotated:                       # pass 4: rotating slice
+        clubs = city["clubs"]
+        offset = int(state.get(city["id"], 0) or 0)
+        added = 0
+        for k in range(len(clubs)):
+            if added >= ROTATION_PER_CITY:
                 break
-    return picked + rotating, rotating
+            i = (offset + k) % len(clubs)
+            if i not in planned[city["id"]]:
+                add(city, i, "rotating")
+                added += 1
+    return tasks, rotated, start_offset
 
 
-def main():
+def next_city_offset(rotated, pass1_ok_ids, start_offset):
+    """Start index (in clubs.json order) for the next run.
+
+    Advance to the first city in today's rotated order whose pass-1
+    flagship search did not succeed, so unsearched cities go first
+    tomorrow. If every flagship succeeded, step forward anyway.
+    """
+    n = len(rotated)
+    for pos, city in enumerate(rotated):
+        if city["id"] not in pass1_ok_ids:
+            return (start_offset + pos) % n
+    return (start_offset + 12) % n
+
+
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    dry_run = "--dry-run" in argv
+
     clubs_data = json.loads(CLUBS_JSON.read_text(encoding="utf-8"))
     today = date.today()
     start = (today - timedelta(days=1)).isoformat()   # catch tonight everywhere
@@ -246,72 +296,99 @@ def main():
     prev_by_city = load_previous()
     state = load_state()
 
-    out_cities = []
-    total_events = 0
+    tasks, rotated, start_offset = build_plan(
+        clubs_data["cities"], prev_by_city, state)
+    if rotated:
+        log(f"Sweep v3: {len(tasks)} planned searches, breadth-first; "
+            f"starting city {rotated[0]['id']} "
+            f"(offset {start_offset}/{len(rotated)}), window {start}..{end}")
+    if dry_run:
+        for n, (city, idx, kind) in enumerate(tasks, 1):
+            log(f"  {n:3d}. [{kind:8s}] {city['id']}: "
+                f"{city['clubs'][idx].get('name', '')}")
+        log(f"DRY RUN: {len(tasks)} searches planned, no API calls, "
+            f"nothing written.")
+        return 0
+
+    # Per-city accumulators, keyed by city id.
+    fresh_by_city = {c["id"]: [] for c in clubs_data["cities"]}
+    seen_by_city = {c["id"]: set() for c in clubs_data["cities"]}
+    searched_ok = {c["id"]: set() for c in clubs_data["cities"]}
+    rotating_ok = set()
+    pass1_ok_ids = set()
+
     total_searches = 0
     ok_searches = 0
     errors = 0
     consecutive_limits = 0
     aborted = False
 
+    for city, idx, kind in tasks:
+        if aborted:
+            break
+        cid = city["id"]
+        name = city["clubs"][idx].get("name", "")
+        evs, err = tm_search(name, city["name"], CITY_COUNTRY[cid], start, end)
+        total_searches += 1
+        time.sleep(SLEEP_S)
+        if err:
+            errors += 1
+            if "rate" in err or "429" in err or "limit" in err:
+                consecutive_limits += 1
+            log(f"[{cid}] {name}: skipped ({err})")
+            if consecutive_limits >= QUOTA_STORM_LIMIT:
+                log(f"Quota storm: {consecutive_limits} consecutive "
+                    f"rate-limits — aborting the run early.")
+                aborted = True
+            continue
+        consecutive_limits = 0
+        ok_searches += 1
+        searched_ok[cid].add(idx)
+        if kind == "flagship":
+            pass1_ok_ids.add(cid)
+        if kind == "rotating":
+            rotating_ok.add(cid)
+        for ev in evs:
+            eid = ev.get("id", "")
+            if not eid or eid in seen_by_city[cid]:
+                continue
+            rec = to_record(ev, name, idx)
+            if rec and rec["localDate"]:
+                seen_by_city[cid].add(eid)
+                fresh_by_city[cid].append(rec)
+
+    # Total-wipeout guard: if not one search succeeded, this run learned
+    # nothing — keep the previous file and rotation state exactly as
+    # they were and fail loudly.
+    if ok_searches == 0:
+        log("REFUSING to overwrite events.json: 0 successful searches "
+            "(quota wipeout). Keeping the previous file.")
+        return 1
+
+    # Advance rotation only on a run that learned something: the city
+    # start moves to the first city not covered in pass 1, and each
+    # city's club slice advances only if its slice actually ran.
+    if rotated:
+        state[CITY_OFFSET_KEY] = next_city_offset(
+            rotated, pass1_ok_ids, start_offset)
     for city in clubs_data["cities"]:
         cid = city["id"]
-        cc = CITY_COUNTRY.get(cid)
-        if not cc:
-            log(f"[{cid}] no country code mapping, skipped")
-            continue
-        city_name = city["name"]
-        clubs = city["clubs"]
+        if cid in rotating_ok and city["clubs"]:
+            offset = int(state.get(cid, 0) or 0)
+            state[cid] = (offset + ROTATION_PER_CITY) % len(city["clubs"])
+
+    out_cities = []
+    total_events = 0
+    for city in clubs_data["cities"]:
+        cid = city["id"]
         prev_events = prev_by_city.get(cid, [])
-        offset = int(state.get(cid, 0) or 0)
-        indices, rotating = pick_clubs(clubs, prev_events, offset)
-
-        fresh = []
-        seen = set()
-        searched_ok = set()
-        rotating_ok = False
-        for idx in indices:
-            if aborted:
-                break
-            name = clubs[idx].get("name", "")
-            evs, err = tm_search(name, city_name, cc, start, end)
-            total_searches += 1
-            time.sleep(SLEEP_S)
-            if err:
-                errors += 1
-                if "rate" in err or "429" in err or "limit" in err:
-                    consecutive_limits += 1
-                log(f"[{cid}] {name}: skipped ({err})")
-                if consecutive_limits >= QUOTA_STORM_LIMIT:
-                    log(f"Quota storm: {consecutive_limits} consecutive "
-                        f"rate-limits — aborting the run early.")
-                    aborted = True
-                continue
-            consecutive_limits = 0
-            ok_searches += 1
-            searched_ok.add(idx)
-            if idx in rotating:
-                rotating_ok = True
-            for ev in evs:
-                eid = ev.get("id", "")
-                if not eid or eid in seen:
-                    continue
-                rec = to_record(ev, name, idx)
-                if rec and rec["localDate"]:
-                    seen.add(eid)
-                    fresh.append(rec)
-
-        # Advance the rotation only if this city's slice actually ran.
-        if rotating_ok and clubs:
-            state[cid] = (offset + ROTATION_PER_CITY) % len(clubs)
-
         # Merge: previous events survive unless their club was searched
         # successfully tonight (fresh results replace them) or the event
         # has fallen out of the window.
-        merged = list(fresh)
+        merged = list(fresh_by_city[cid])
         merged_ids = {e["id"] for e in merged}
         for e in prev_events:
-            if e.get("clubIndex") in searched_ok:
+            if e.get("clubIndex") in searched_ok[cid]:
                 continue
             if not (start <= (e.get("localDate") or "") <= end):
                 continue
@@ -321,39 +398,14 @@ def main():
             merged_ids.add(e.get("id"))
         merged.sort(key=lambda e: (e["localDate"], e["localTime"] or ""))
         total_events += len(merged)
-        log(f"[{cid}] {city_name}: {len(fresh)} fresh, {len(merged)} total "
-            f"after merge ({len(indices)} clubs searched)")
+        log(f"[{cid}] {city['name']}: {len(fresh_by_city[cid])} fresh, "
+            f"{len(merged)} total after merge "
+            f"({len(searched_ok[cid])} clubs searched ok)")
         out_cities.append({
             "cityId": cid,
             "timezone": CITY_TIMEZONE.get(cid, ""),
             "events": merged,
         })
-        if aborted:
-            # Remaining cities keep their previous events untouched.
-            for rest in clubs_data["cities"]:
-                rid = rest["id"]
-                if rid in {c["cityId"] for c in out_cities} or rid == cid:
-                    continue
-                kept = [e for e in prev_by_city.get(rid, [])
-                        if start <= (e.get("localDate") or "") <= end]
-                total_events += len(kept)
-                out_cities.append({
-                    "cityId": rid,
-                    "timezone": CITY_TIMEZONE.get(rid, ""),
-                    "events": kept,
-                })
-            break
-
-    # Total-wipeout guard: if not one search succeeded, this run learned
-    # nothing — keep the previous file exactly as it was and fail loudly.
-    if ok_searches == 0:
-        log("REFUSING to overwrite events.json: 0 successful searches "
-            "(quota wipeout). Keeping the previous file.")
-        return 1
-
-    # Order cities as in clubs.json for a stable file.
-    order = {c["id"]: i for i, c in enumerate(clubs_data["cities"])}
-    out_cities.sort(key=lambda c: order.get(c["cityId"], 999))
 
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
@@ -363,8 +415,10 @@ def main():
                            encoding="utf-8")
     STATE_JSON.write_text(json.dumps(state, indent=1) + "\n", encoding="utf-8")
     log(f"DONE: {total_events} events across {len(out_cities)} cities "
-        f"({ok_searches}/{total_searches} searches ok, {errors} errored). "
+        f"({ok_searches}/{total_searches} searches ok, {errors} errored; "
+        f"pass-1 cities covered: {len(pass1_ok_ids)}/{len(rotated)}). "
         f"Wrote {EVENTS_JSON}")
+    return 0
 
 
 if __name__ == "__main__":
