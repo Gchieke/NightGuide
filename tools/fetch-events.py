@@ -13,15 +13,27 @@ v3 is breadth-first with a rotating start city:
 - Pass 1: ONE flagship club (list head) per city, cities in an order
   that rotates daily. The start offset persists in
   tools/rotation-state.json ("__city_offset__") and advances to the
-  first city whose pass-1 search did not succeed, so with ~12
-  successful searches a day, 12 different cities are covered daily and
-  all 43 cities in about 4 days. Events are fetched 14 days out, so
-  rotation never misses an event before it happens.
-- Pass 2 (only if quota remains): clubs that produced an event last
-  run, same rotated city order.
-- Pass 3: each city's second club.
-- Pass 4: a rotating slice of 2 more clubs per city (per-city offset
-  in the same state file), so the whole list is covered over time.
+  first city whose flagship search did not succeed. Events are
+  fetched 14 days out, so rotation never misses an event before it
+  happens.
+- Interleave (v3.1, 2026-12-21): the first live v3 run searched 12
+  flagship cities successfully but found zero fresh events — many
+  flagships don't sell through Ticketmaster — while known producer
+  clubs sat after all 43 flagships and were never reached at
+  ~12 searches/day. So the daily plan now starts with 9 rotating
+  flagships, then 3 rotating producer clubs (clubs that produced an
+  event in the previous events.json; their rotation offset persists
+  as "__producer_offset__"), then the remaining flagships, then the
+  remaining producers. Flagship coverage of all 43 cities takes
+  about 5 days at 9/day; every day also spends part of the quota
+  where Ticketmaster events have actually appeared. A club is
+  searched at most once, in its earliest slot (a producer that is
+  also a flagship beyond the first 9 is pulled into the producer
+  slots; one already in the first 9 frees its producer slot for the
+  next producer).
+- Then: each city's second club, and a rotating slice of 2 more
+  clubs per city (per-city offset in the same state file), so the
+  whole list is covered over time when quota allows.
 - Results MERGE with the previous file per club: a club that was
   searched successfully tonight has its old events replaced; a club
   whose search failed (e.g. rate-limited) keeps its still-upcoming
@@ -51,10 +63,13 @@ EVENTS_JSON = ROOT / "data" / "events.json"
 STATE_JSON = ROOT / "tools" / "rotation-state.json"
 TM = "/opt/hatch/bin/ticketmaster"
 
-ROTATION_PER_CITY = 2     # pass-4 rotating clubs per city
+ROTATION_PER_CITY = 2     # rotating-slice clubs per city
+FLAGSHIP_HEAD = 9         # rotating flagships searched first each day
+PRODUCER_HEAD = 3         # rotating producer clubs searched next
 SLEEP_S = 0.6             # politeness between API calls
 QUOTA_STORM_LIMIT = 15    # consecutive rate-limits before aborting early
 CITY_OFFSET_KEY = "__city_offset__"   # rotation-state key: start city index
+PRODUCER_OFFSET_KEY = "__producer_offset__"  # start index in producer list
 
 CITY_COUNTRY = {
     "nyc": "US", "miami": "US", "vegas": "US",
@@ -226,18 +241,35 @@ def load_state():
 
 
 def build_plan(cities, prev_by_city, state):
-    """Breadth-first search plan: list of (city, club_index, kind).
+    """Interleaved breadth-first plan: list of (city, club_index, kind).
 
-    Pass 1: flagship (index 0) of every city, in rotated city order.
-    Pass 2: last run's producer clubs. Pass 3: second club per city.
-    Pass 4: rotating slice per city. A club appears at most once, in
-    its earliest pass. Returns (tasks, rotated_cities, start_offset).
+    Order: first FLAGSHIP_HEAD rotating flagships (index 0 per city,
+    rotated city order), then PRODUCER_HEAD rotating producer clubs
+    (clubs that produced an event in the previous events.json, in
+    stable clubs.json order rotated by "__producer_offset__"), then
+    the remaining flagships, then the remaining producers, then each
+    city's second club, then a rotating slice per city. A club
+    appears at most once, in its earliest slot.
+    Returns (tasks, rotated_cities, start_offset, producers,
+    producer_offset), where producers is the stable-ordered list of
+    (city, club_index) producer clubs.
     """
     eligible = [c for c in cities if CITY_COUNTRY.get(c["id"]) and c["clubs"]]
     if not eligible:
-        return [], [], 0
+        return [], [], 0, [], 0
     start_offset = int(state.get(CITY_OFFSET_KEY, 0) or 0) % len(eligible)
     rotated = eligible[start_offset:] + eligible[:start_offset]
+
+    producers = []
+    for city in eligible:                      # stable clubs.json order
+        producer_names = {e.get("clubName")
+                          for e in prev_by_city.get(city["id"], [])}
+        for i, club in enumerate(city["clubs"]):
+            if club.get("name") in producer_names:
+                producers.append((city, i))
+    producer_offset = (int(state.get(PRODUCER_OFFSET_KEY, 0) or 0)
+                       % len(producers)) if producers else 0
+    producers_rot = producers[producer_offset:] + producers[:producer_offset]
 
     tasks = []
     planned = {c["id"]: set() for c in rotated}
@@ -246,18 +278,24 @@ def build_plan(cities, prev_by_city, state):
         if 0 <= idx < len(city["clubs"]) and idx not in planned[city["id"]]:
             planned[city["id"]].add(idx)
             tasks.append((city, idx, kind))
+            return True
+        return False
 
-    for city in rotated:                       # pass 1: breadth
+    for city in rotated[:FLAGSHIP_HEAD]:       # head: rotating flagships
         add(city, 0, "flagship")
-    for city in rotated:                       # pass 2: producers
-        producer_names = {e.get("clubName")
-                          for e in prev_by_city.get(city["id"], [])}
-        for i, club in enumerate(city["clubs"]):
-            if club.get("name") in producer_names:
-                add(city, i, "producer")
-    for city in rotated:                       # pass 3: second club
+    added = 0
+    for city, i in producers_rot:              # head: rotating producers
+        if added >= PRODUCER_HEAD:
+            break
+        if add(city, i, "producer"):
+            added += 1
+    for city in rotated[FLAGSHIP_HEAD:]:       # remaining flagships
+        add(city, 0, "flagship")
+    for city, i in producers_rot:              # remaining producers
+        add(city, i, "producer")
+    for city in rotated:                       # second club per city
         add(city, 1, "second")
-    for city in rotated:                       # pass 4: rotating slice
+    for city in rotated:                       # rotating slice per city
         clubs = city["clubs"]
         offset = int(state.get(city["id"], 0) or 0)
         added = 0
@@ -268,21 +306,39 @@ def build_plan(cities, prev_by_city, state):
             if i not in planned[city["id"]]:
                 add(city, i, "rotating")
                 added += 1
-    return tasks, rotated, start_offset
+    return tasks, rotated, start_offset, producers, producer_offset
 
 
-def next_city_offset(rotated, pass1_ok_ids, start_offset):
+def next_city_offset(rotated, flagship_ok_ids, start_offset):
     """Start index (in clubs.json order) for the next run.
 
-    Advance to the first city in today's rotated order whose pass-1
-    flagship search did not succeed, so unsearched cities go first
-    tomorrow. If every flagship succeeded, step forward anyway.
+    Advance to the first city in today's rotated order whose flagship
+    search did not succeed, so unsearched cities go first tomorrow.
+    If every flagship succeeded, step forward anyway.
     """
     n = len(rotated)
     for pos, city in enumerate(rotated):
-        if city["id"] not in pass1_ok_ids:
+        if city["id"] not in flagship_ok_ids:
             return (start_offset + pos) % n
-    return (start_offset + 12) % n
+    return (start_offset + FLAGSHIP_HEAD) % n
+
+
+def next_producer_offset(producers, producer_offset, producer_ok_keys):
+    """Start index in the stable producer list for the next run.
+
+    Advance past producers (in today's rotated producer order) whose
+    search succeeded, stopping at the first that did not, so the
+    PRODUCER_HEAD daily slots rotate across producers. If every
+    producer succeeded, step forward anyway.
+    """
+    n = len(producers)
+    if not n:
+        return 0
+    rotated = producers[producer_offset:] + producers[:producer_offset]
+    for pos, (city, idx) in enumerate(rotated):
+        if (city["id"], idx) not in producer_ok_keys:
+            return (producer_offset + pos) % n
+    return (producer_offset + PRODUCER_HEAD) % n
 
 
 def main(argv=None):
@@ -296,12 +352,16 @@ def main(argv=None):
     prev_by_city = load_previous()
     state = load_state()
 
-    tasks, rotated, start_offset = build_plan(
+    tasks, rotated, start_offset, producers, producer_offset = build_plan(
         clubs_data["cities"], prev_by_city, state)
+    producer_keys = {(c["id"], i) for c, i in producers}
     if rotated:
-        log(f"Sweep v3: {len(tasks)} planned searches, breadth-first; "
-            f"starting city {rotated[0]['id']} "
-            f"(offset {start_offset}/{len(rotated)}), window {start}..{end}")
+        log(f"Sweep v3.1: {len(tasks)} planned searches, "
+            f"{FLAGSHIP_HEAD} flagships + {PRODUCER_HEAD} producers "
+            f"interleaved first; starting city {rotated[0]['id']} "
+            f"(offset {start_offset}/{len(rotated)}), "
+            f"{len(producers)} producer clubs "
+            f"(offset {producer_offset}), window {start}..{end}")
     if dry_run:
         for n, (city, idx, kind) in enumerate(tasks, 1):
             log(f"  {n:3d}. [{kind:8s}] {city['id']}: "
@@ -315,7 +375,8 @@ def main(argv=None):
     seen_by_city = {c["id"]: set() for c in clubs_data["cities"]}
     searched_ok = {c["id"]: set() for c in clubs_data["cities"]}
     rotating_ok = set()
-    pass1_ok_ids = set()
+    flagship_ok_ids = set()
+    producer_ok_keys = set()
 
     total_searches = 0
     ok_searches = 0
@@ -344,8 +405,10 @@ def main(argv=None):
         consecutive_limits = 0
         ok_searches += 1
         searched_ok[cid].add(idx)
-        if kind == "flagship":
-            pass1_ok_ids.add(cid)
+        if idx == 0:  # flagship, whichever slot it was searched in
+            flagship_ok_ids.add(cid)
+        if (cid, idx) in producer_keys:
+            producer_ok_keys.add((cid, idx))
         if kind == "rotating":
             rotating_ok.add(cid)
         for ev in evs:
@@ -366,11 +429,14 @@ def main(argv=None):
         return 1
 
     # Advance rotation only on a run that learned something: the city
-    # start moves to the first city not covered in pass 1, and each
-    # city's club slice advances only if its slice actually ran.
+    # start moves to the first city whose flagship was not covered,
+    # the producer start moves past producers searched successfully,
+    # and each city's club slice advances only if its slice ran.
     if rotated:
         state[CITY_OFFSET_KEY] = next_city_offset(
-            rotated, pass1_ok_ids, start_offset)
+            rotated, flagship_ok_ids, start_offset)
+    state[PRODUCER_OFFSET_KEY] = next_producer_offset(
+        producers, producer_offset, producer_ok_keys)
     for city in clubs_data["cities"]:
         cid = city["id"]
         if cid in rotating_ok and city["clubs"]:
@@ -416,7 +482,9 @@ def main(argv=None):
     STATE_JSON.write_text(json.dumps(state, indent=1) + "\n", encoding="utf-8")
     log(f"DONE: {total_events} events across {len(out_cities)} cities "
         f"({ok_searches}/{total_searches} searches ok, {errors} errored; "
-        f"pass-1 cities covered: {len(pass1_ok_ids)}/{len(rotated)}). "
+        f"flagship cities covered: {len(flagship_ok_ids)}/{len(rotated)}; "
+        f"producer clubs covered: "
+        f"{len(producer_ok_keys)}/{len(producers)}). "
         f"Wrote {EVENTS_JSON}")
     return 0
 
