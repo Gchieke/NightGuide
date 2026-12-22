@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T15:27:12.416516+00:00",
+ "generated_at": "2026-12-22T15:27:14.422530+00:00",
  "cities": [
   {
    "cityId": "london",
@@ -148,7 +148,68 @@
   {
    "cityId": "losangeles",
    "timezone": "America/Los_Angeles",
-   "events": []
+   "events": [
+    {
+     "id": "rZ7HnEZ1AfC4kf",
+     "name": "DJ Isaac",
+     "clubName": "Exchange LA",
+     "clubIndex": 0,
+     "localDate": "2026-12-25",
+     "localTime": "22:00:00",
+     "timezone": "America/Los_Angeles",
+     "venue": "Exchange LA",
+     "url": "https://ticketmaster.evyy.net/c/1815238/264167/4272?u=https%3A%2F%2Fwww.ticketweb.com%2Fevent%2Fdj-isaac-exchange-la-tickets%2F14395194&utm_medium=affiliate",
+     "source": "ticketmaster"
+    },
+    {
+     "id": "rZ7HnEZ1A4ee-S",
+     "name": "Gasolina",
+     "clubName": "Exchange LA",
+     "clubIndex": 0,
+     "localDate": "2026-12-26",
+     "localTime": "22:00:00",
+     "timezone": "America/Los_Angeles",
+     "venue": "Exchange LA",
+     "url": "https://ticketmaster.evyy.net/c/1815238/264167/4272?u=https%3A%2F%2Fwww.ticketweb.com%2Fevent%2Fgasolina-exchange-la-tickets%2F15082873&utm_medium=affiliate",
+     "source": "ticketmaster"
+    },
+    {
+     "id": "rZ7HnEZ1Af8Kk7",
+     "name": "Maddix",
+     "clubName": "Exchange LA",
+     "clubIndex": 0,
+     "localDate": "2026-12-31",
+     "localTime": "22:00:00",
+     "timezone": "America/Los_Angeles",
+     "venue": "Exchange LA",
+     "url": "https://ticketmaster.evyy.net/c/1815238/264167/4272?u=https%3A%2F%2Fwww.ticketweb.com%2Fevent%2Fmaddix-exchange-la-tickets%2F14413184&utm_medium=affiliate",
+     "source": "ticketmaster"
+    },
+    {
+     "id": "rZ7HnEZ1Af8z00",
+     "name": "Eli & Fur",
+     "clubName": "Exchange LA",
+     "clubIndex": 0,
+     "localDate": "2027-01-01",
+     "localTime": "22:00:00",
+     "timezone": "America/Los_Angeles",
+     "venue": "Exchange LA",
+     "url": "https://ticketmaster.evyy.net/c/1815238/264167/4272?u=https%3A%2F%2Fwww.ticketweb.com%2Fevent%2Feli-fur-exchange-la-tickets%2F14438924&utm_medium=affiliate",
+     "source": "ticketmaster"
+    },
+    {
+     "id": "rZ7HnEZ1AfCojV",
+     "name": "Timmy Trumpet",
+     "clubName": "Exchange LA",
+     "clubIndex": 0,
+     "localDate": "2027-01-02",
+     "localTime": "22:00:00",
+     "timezone": "America/Los_Angeles",
+     "venue": "Exchange LA",
+     "url": "https://ticketmaster.evyy.net/c/1815238/264167/4272?u=https%3A%2F%2Fwww.ticketweb.com%2Fevent%2Ftimmy-trumpet-exchange-la-tickets%2F14391734&utm_medium=affiliate",
+     "source": "ticketmaster"
+    }
+   ]
   },
   {
    "cityId": "neworleans",
