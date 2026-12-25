@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T15:27:11.398448+00:00",
+ "generated_at": "2026-12-25T15:27:10.967528+00:00",
  "cities": [
   {
    "cityId": "london",
@@ -207,6 +207,18 @@
      "timezone": "America/Los_Angeles",
      "venue": "Exchange LA",
      "url": "https://ticketmaster.evyy.net/c/1815238/264167/4272?u=https%3A%2F%2Fwww.ticketweb.com%2Fevent%2Ftimmy-trumpet-exchange-la-tickets%2F14391734&utm_medium=affiliate",
+     "source": "ticketmaster"
+    },
+    {
+     "id": "rZ7HnEZ1Af8tP0",
+     "name": "Luca Lush w/ Angel Cannon",
+     "clubName": "Exchange LA",
+     "clubIndex": 0,
+     "localDate": "2027-01-08",
+     "localTime": "22:00:00",
+     "timezone": "America/Los_Angeles",
+     "venue": "Exchange LA",
+     "url": "https://ticketmaster.evyy.net/c/1815238/264167/4272?u=https%3A%2F%2Fwww.ticketweb.com%2Fevent%2Fluca-lush-w-angel-cannon-exchange-la-tickets%2F14429964&utm_medium=affiliate",
      "source": "ticketmaster"
     }
    ]
