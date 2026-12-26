@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T15:27:10.967528+00:00",
+ "generated_at": "2026-12-26T15:27:11.663178+00:00",
  "cities": [
   {
    "cityId": "london",
@@ -150,18 +150,6 @@
    "timezone": "America/Los_Angeles",
    "events": [
     {
-     "id": "rZ7HnEZ1AfC4kf",
-     "name": "DJ Isaac",
-     "clubName": "Exchange LA",
-     "clubIndex": 0,
-     "localDate": "2026-12-25",
-     "localTime": "22:00:00",
-     "timezone": "America/Los_Angeles",
-     "venue": "Exchange LA",
-     "url": "https://ticketmaster.evyy.net/c/1815238/264167/4272?u=https%3A%2F%2Fwww.ticketweb.com%2Fevent%2Fdj-isaac-exchange-la-tickets%2F14395194&utm_medium=affiliate",
-     "source": "ticketmaster"
-    },
-    {
      "id": "rZ7HnEZ1A4ee-S",
      "name": "Gasolina",
      "clubName": "Exchange LA",
@@ -219,6 +207,18 @@
      "timezone": "America/Los_Angeles",
      "venue": "Exchange LA",
      "url": "https://ticketmaster.evyy.net/c/1815238/264167/4272?u=https%3A%2F%2Fwww.ticketweb.com%2Fevent%2Fluca-lush-w-angel-cannon-exchange-la-tickets%2F14429964&utm_medium=affiliate",
+     "source": "ticketmaster"
+    },
+    {
+     "id": "rZ7HnEZ1A4eFad",
+     "name": "Space Yacht: Big Bass Ting (12 Year Anniversary Party)",
+     "clubName": "Exchange LA",
+     "clubIndex": 0,
+     "localDate": "2027-01-09",
+     "localTime": "22:00:00",
+     "timezone": "America/Los_Angeles",
+     "venue": "Exchange LA",
+     "url": "https://ticketmaster.evyy.net/c/1815238/264167/4272?u=https%3A%2F%2Fwww.ticketweb.com%2Fevent%2Fspace-yacht-big-bass-ting-exchange-la-tickets%2F15088243&utm_medium=affiliate",
      "source": "ticketmaster"
     }
    ]
