@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T15:27:11.663178+00:00",
+ "generated_at": "2026-12-27T15:27:11.836169+00:00",
  "cities": [
   {
    "cityId": "london",
@@ -15,18 +15,6 @@
    "cityId": "dubai",
    "timezone": "Asia/Dubai",
    "events": [
-    {
-     "id": "Z698xZ52Z16vo_Q7FE",
-     "name": "SVEN VÄTH | House Rules",
-     "clubName": "The Penthouse",
-     "clubIndex": 4,
-     "localDate": "2026-12-26",
-     "localTime": "22:00:00",
-     "timezone": "Asia/Dubai",
-     "venue": "The Penthouse | FIVE Palm",
-     "url": "https://ticketmaster.evyy.net/c/1815238/2038771/23904?u=https%3A%2F%2Fwww.ticketmaster.ae%2Fevent%2Fsven-vath-%257C-house-rules-tickets%2F1459684227&utm_medium=affiliate",
-     "source": "ticketmaster"
-    },
     {
      "id": "Z698xZ52Z16vu0vsaV",
      "name": "Lost Frequencies",
@@ -149,18 +137,6 @@
    "cityId": "losangeles",
    "timezone": "America/Los_Angeles",
    "events": [
-    {
-     "id": "rZ7HnEZ1A4ee-S",
-     "name": "Gasolina",
-     "clubName": "Exchange LA",
-     "clubIndex": 0,
-     "localDate": "2026-12-26",
-     "localTime": "22:00:00",
-     "timezone": "America/Los_Angeles",
-     "venue": "Exchange LA",
-     "url": "https://ticketmaster.evyy.net/c/1815238/264167/4272?u=https%3A%2F%2Fwww.ticketweb.com%2Fevent%2Fgasolina-exchange-la-tickets%2F15082873&utm_medium=affiliate",
-     "source": "ticketmaster"
-    },
     {
      "id": "rZ7HnEZ1Af8Kk7",
      "name": "Maddix",
