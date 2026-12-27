@@ -307,7 +307,10 @@ def city_page(city, all_cities, codes, events_by_city=None):
              "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq
         ],
     }
-    ld = {"@context": "https://schema.org", "@graph": [item_list, faq_ld]}
+    publisher = {"@type": "Organization", "name": "Bit-SiTech LLC",
+                 "url": "https://bitsitech.com/", "email": "hello@bitsitech.com"}
+    item_list["publisher"] = publisher
+    ld = {"@context": "https://schema.org", "@graph": [publisher, item_list, faq_ld]}
     place = f"{name}, {country}" if country else name
     return f"""<!DOCTYPE html>
 <html lang="en">

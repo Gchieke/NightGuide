@@ -21,11 +21,41 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "NightGuide",
-  "url": "https://nightguide.club/",
-  "inLanguage": "en",
-  "description": "398 nightclubs across 43 cities — hours, DJs, dress codes, entry prices and house rules, plus what's coming up. Know before you go."
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "Bit-SiTech LLC",
+      "url": "https://bitsitech.com/",
+      "email": "hello@bitsitech.com"
+    },
+    {
+      "@type": "WebSite",
+      "name": "NightGuide",
+      "url": "https://nightguide.club/",
+      "description": "398 nightclubs across 43 cities — hours, DJs, dress codes, entry prices and house rules, plus what's coming up. Know before you go.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Bit-SiTech LLC"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "NightGuide",
+      "url": "https://nightguide.club/",
+      "description": "398 nightclubs across 43 cities — hours, DJs, dress codes, entry prices and house rules, plus what's coming up. Know before you go.",
+      "applicationCategory": "TravelApplication",
+      "operatingSystem": "Web, iOS",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Bit-SiTech LLC"
+      }
+    }
+  ]
 }
 </script>
 <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">

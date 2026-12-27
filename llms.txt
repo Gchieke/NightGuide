@@ -1,0 +1,14 @@
+# NightGuide
+
+> 398 nightclubs across 43 cities — hours, DJs, dress codes, entry prices and house rules, plus what's coming up. Know before you go.
+
+Publisher: Bit-SiTech LLC. Contact: hello@bitsitech.com.
+
+## Key facts
+- 43 cities, 398 nightclubs with hours, DJs, dress codes, entry prices and house rules.
+- Tonight / This Week ticketed events where available; coverage is uneven and empty states fall back to clubs.
+- Free on the web and in the US App Store.
+
+## Key pages
+- Home: https://nightguide.club/
+- Sitemap (all 43 city pages): https://nightguide.club/sitemap.xml
