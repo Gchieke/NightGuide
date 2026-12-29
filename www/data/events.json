@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T15:27:11.391692+00:00",
+ "generated_at": "2026-12-29T15:27:11.659262+00:00",
  "cities": [
   {
    "cityId": "london",
@@ -56,7 +56,20 @@
   {
    "cityId": "nyc",
    "timezone": "America/New_York",
-   "events": []
+   "events": [
+    {
+     "id": "Z7r9jZ1AAAkCp",
+     "name": "Fanday 40 in NY with Boun Prem - All Ages (Under 16 with adult)",
+     "clubName": "Webster Hall",
+     "clubIndex": 0,
+     "localDate": "2027-01-10",
+     "localTime": "18:00:00",
+     "timezone": "America/New_York",
+     "venue": "Webster Hall",
+     "url": "https://ticketmaster.evyy.net/c/1815238/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fevent%2FZ7r9jZ1AAAkCp&utm_medium=affiliate",
+     "source": "ticketmaster"
+    }
+   ]
   },
   {
    "cityId": "berlin",
