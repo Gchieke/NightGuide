@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T15:27:11.462471+00:00",
+ "generated_at": "2027-01-01T15:27:11.680801+00:00",
  "cities": [
   {
    "cityId": "london",
@@ -15,18 +15,6 @@
    "cityId": "dubai",
    "timezone": "Asia/Dubai",
    "events": [
-    {
-     "id": "Z698xZ52Z1k7Po8po",
-     "name": "INDO WAREHOUSE | NEW YEAR’S EVE",
-     "clubName": "The Penthouse",
-     "clubIndex": 4,
-     "localDate": "2026-12-31",
-     "localTime": "20:00:00",
-     "timezone": "Asia/Dubai",
-     "venue": "The Penthouse | FIVE Palm",
-     "url": "https://ticketmaster.evyy.net/c/1815238/2038771/23904?u=https%3A%2F%2Fwww.ticketmaster.ae%2Fevent%2Findo-warehouse-%257C-new-years-eve-tickets%2F125450591&utm_medium=affiliate",
-     "source": "ticketmaster"
-    },
     {
      "id": "Z698xZ52Z16vv9184e",
      "name": "WADE | House Rules",
@@ -55,6 +43,18 @@
      "timezone": "America/New_York",
      "venue": "Webster Hall",
      "url": "https://ticketmaster.evyy.net/c/1815238/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fevent%2FZ7r9jZ1AAAkCp&utm_medium=affiliate",
+     "source": "ticketmaster"
+    },
+    {
+     "id": "Z7r9jZ1AAkvqp",
+     "name": "Club 90's presents The Body Ball - Ages 18+",
+     "clubName": "Webster Hall",
+     "clubIndex": 0,
+     "localDate": "2027-01-15",
+     "localTime": "21:30:00",
+     "timezone": "America/New_York",
+     "venue": "Webster Hall",
+     "url": "https://ticketmaster.evyy.net/c/1815238/264167/4272?u=https%3A%2F%2Fwww.ticketmaster.com%2Fevent%2FZ7r9jZ1AAkvqp&utm_medium=affiliate",
      "source": "ticketmaster"
     }
    ]
@@ -139,18 +139,6 @@
    "timezone": "America/Los_Angeles",
    "events": [
     {
-     "id": "rZ7HnEZ1Af8Kk7",
-     "name": "Maddix",
-     "clubName": "Exchange LA",
-     "clubIndex": 0,
-     "localDate": "2026-12-31",
-     "localTime": "21:00:00",
-     "timezone": "America/Los_Angeles",
-     "venue": "Exchange LA",
-     "url": "https://ticketmaster.evyy.net/c/1815238/264167/4272?u=https%3A%2F%2Fwww.ticketweb.com%2Fevent%2Fmaddix-exchange-la-tickets%2F14413184&utm_medium=affiliate",
-     "source": "ticketmaster"
-    },
-    {
      "id": "rZ7HnEZ1Af8z00",
      "name": "Eli & Fur",
      "clubName": "Exchange LA",
@@ -196,6 +184,18 @@
      "timezone": "America/Los_Angeles",
      "venue": "Exchange LA",
      "url": "https://ticketmaster.evyy.net/c/1815238/264167/4272?u=https%3A%2F%2Fwww.ticketweb.com%2Fevent%2Fspace-yacht-big-bass-ting-exchange-la-tickets%2F15088243&utm_medium=affiliate",
+     "source": "ticketmaster"
+    },
+    {
+     "id": "rZ7HnEZ1AfoFZf",
+     "name": "Pawlowski x Airod x Flash Gea",
+     "clubName": "Exchange LA",
+     "clubIndex": 0,
+     "localDate": "2027-01-15",
+     "localTime": "22:00:00",
+     "timezone": "America/Los_Angeles",
+     "venue": "Exchange LA",
+     "url": "https://ticketmaster.evyy.net/c/1815238/264167/4272?u=https%3A%2F%2Fwww.ticketweb.com%2Fevent%2Fpawlowski-x-airod-x-flash-exchange-la-tickets%2F14448014&utm_medium=affiliate",
      "source": "ticketmaster"
     }
    ]
